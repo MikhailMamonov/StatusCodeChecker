@@ -23,25 +23,27 @@ namespace StatusCodeChecker
 
         private async void btnCheck_Click(object sender, EventArgs e)
         {
-            string input = txtInput.Text.Trim();
-            string uuid = uuidTextBox.Text.Trim();
-            string data = dataTextBox.Text.Trim();
+            string codeInput = this.codeInput.Text.Trim();
 
-            if (!string.IsNullOrEmpty(input)&& !string.IsNullOrEmpty(uuid) && !string.IsNullOrEmpty(data))
+
+            string url = urlTextBox.Text.Trim();
+
+            if (!string.IsNullOrEmpty(codeInput)&& !string.IsNullOrEmpty(url))
             {
                 // Проверяем тип кода и выдаём соответствующий статус
-                bool isValidSSCC = IsValidSSCC(input);
+                bool isValidSSCC = IsValidSSCC(codeInput);
 
                 if (isValidSSCC) {
+                    var authResult = await _service.AuthKey(url);
 
-                    string token = await _service.SimpleSignIn(uuid, data);
+                    string token = await _service.SimpleSignIn(url, authResult.Item1, authResult.Item2);
 
-                    string status = await _service.GetCisesStatusInfo(input, token);
+                    string status = await _service.GetCisesStatusInfo(url, codeInput, token);
 
-                    lblResult.Text = $"Код {input} имеет статус {status}.";
+                    lblResult.Text = $"Код {codeInput} имеет статус {status}.";
                 }
                 else
-                    lblResult.Text = $"Ошибка: Код {input} недействителен!";
+                    lblResult.Text = $"Ошибка: Код {codeInput} недействителен!";
             }
             else
             {

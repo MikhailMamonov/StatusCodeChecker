@@ -8,7 +8,8 @@ namespace StatusCodeChecker.Services.Interfaces
 {
     interface ITrueApiService
     {
-        Task<string> GetCisesStatusInfo(string code, string token);
-        Task<string> SimpleSignIn(string uuid, string data);
+        Task<string> GetCisesStatusInfo(string url, string code, string token);
+        Task<string> SimpleSignIn(string url, string uuid, string data);
+        Task<Tuple<string, string>> AuthKey(string url);
     }
 }

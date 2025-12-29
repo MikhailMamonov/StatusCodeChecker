@@ -28,23 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.txtInput = new System.Windows.Forms.TextBox();
+            this.codeInput = new System.Windows.Forms.TextBox();
             this.btnCheck = new System.Windows.Forms.Button();
             this.inputLabel = new System.Windows.Forms.Label();
             this.lblResult = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.uuidTextBox = new System.Windows.Forms.TextBox();
+            this.urlTextBox = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.dataTextBox = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
-            // txtInput
+            // codeInput
             // 
-            this.txtInput.Location = new System.Drawing.Point(50, 87);
-            this.txtInput.Name = "txtInput";
-            this.txtInput.Size = new System.Drawing.Size(334, 20);
-            this.txtInput.TabIndex = 0;
+            this.codeInput.Location = new System.Drawing.Point(50, 87);
+            this.codeInput.Name = "codeInput";
+            this.codeInput.Size = new System.Drawing.Size(334, 20);
+            this.codeInput.TabIndex = 0;
             // 
             // btnCheck
             // 
@@ -82,53 +80,34 @@
             this.label1.Text = "Настройки пользователя";
             this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
-            // uuidTextBox
+            // urlTextBox
             // 
-            this.uuidTextBox.Location = new System.Drawing.Point(50, 240);
-            this.uuidTextBox.Name = "uuidTextBox";
-            this.uuidTextBox.Size = new System.Drawing.Size(357, 20);
-            this.uuidTextBox.TabIndex = 6;
+            this.urlTextBox.Location = new System.Drawing.Point(50, 240);
+            this.urlTextBox.Name = "urlTextBox";
+            this.urlTextBox.Size = new System.Drawing.Size(357, 20);
+            this.urlTextBox.TabIndex = 6;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(50, 224);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(285, 13);
+            this.label2.Size = new System.Drawing.Size(83, 13);
             this.label2.TabIndex = 7;
-            this.label2.Text = "Уникальный идентификатор сгенерированных данных";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(50, 278);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(511, 13);
-            this.label3.TabIndex = 8;
-            this.label3.Text = "Подписанные УКЭП зарегистрированного участника оборота товаров случайные данные в" +
-    " base64";
-            // 
-            // dataTextBox
-            // 
-            this.dataTextBox.Location = new System.Drawing.Point(50, 294);
-            this.dataTextBox.Name = "dataTextBox";
-            this.dataTextBox.Size = new System.Drawing.Size(357, 20);
-            this.dataTextBox.TabIndex = 9;
+            this.label2.Text = "Адрес сервиса";
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(934, 566);
-            this.Controls.Add(this.dataTextBox);
-            this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
-            this.Controls.Add(this.uuidTextBox);
+            this.Controls.Add(this.urlTextBox);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.lblResult);
             this.Controls.Add(this.inputLabel);
             this.Controls.Add(this.btnCheck);
-            this.Controls.Add(this.txtInput);
+            this.Controls.Add(this.codeInput);
             this.Name = "Form1";
             this.Text = "Form1";
             this.ResumeLayout(false);
@@ -138,15 +117,13 @@
 
         #endregion
 
-        private System.Windows.Forms.TextBox txtInput;
+        private System.Windows.Forms.TextBox codeInput;
         private System.Windows.Forms.Button btnCheck;
         private System.Windows.Forms.Label inputLabel;
         private System.Windows.Forms.Label lblResult;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox uuidTextBox;
+        private System.Windows.Forms.TextBox urlTextBox;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox dataTextBox;
     }
 }
 
